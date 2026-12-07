@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  /* 60fps GPU-only animations: strictly transform & opacity */
+  .gpu-card {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+  }
+  .gpu-card:hover {
+    transform: translate3d(0, -6px, 0) scale(1.01);
+  }
+  .gpu-btn {
+    will-change: transform;
+    transform: translateZ(0);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  }
+  .gpu-btn:active {
+    transform: scale(0.96);
+  }
+}
